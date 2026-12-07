@@ -371,13 +371,16 @@
     .pillars-section .section-sub { color: rgba(255,255,255,0.7); }
 
     .pillars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 1.5rem;
       margin-top: 3rem;
     }
 
     .pillar {
+      flex: 1 1 230px;
+      max-width: 260px;
       background: rgba(255,255,255,0.07);
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 20px;
@@ -886,6 +889,7 @@
       .hero-cta { justify-content: center; }
       .contact-box { padding: 2rem 1.5rem; }
       .form-row { grid-template-columns: 1fr; }
+      .pillar { max-width: none; }
       .bio-card { flex-direction: column; align-items: center; text-align: center; padding: 1.8rem; }
       .bio-tags { justify-content: center; }
       .contact-section .section-inner > div[style*="grid-template-columns"] {
