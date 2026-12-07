@@ -1100,6 +1100,13 @@
         <p data-lang="en">Cost-effective and sustainable, for those who want it.</p>
         <p data-lang="es">Accesible y sostenible, para quienes lo prefieran.</p>
       </article>
+      <article class="pillar">
+        <div class="pillar-icon" style="background:rgba(26,60,94,0.2)"><i class="fa-solid fa-store"></i></div>
+        <h3 data-lang="de">Auch für Betriebe</h3><h3 data-lang="en">For businesses too</h3><h3 data-lang="es">También para negocios</h3>
+        <p data-lang="de">Ob Restaurant, Praxis oder Handwerk — wir prüfen auch Gewerbetarife.</p>
+        <p data-lang="en">Restaurant, practice or workshop — we check business tariffs as well.</p>
+        <p data-lang="es">Restaurante, consulta o taller — también revisamos tarifas de empresa.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -1118,15 +1125,15 @@
     <div class="lang-cards">
       <div class="lang-card">
         <h3>Deutsch</h3>
-        <p>"Die meisten zahlen zu viel für Strom und Gas — ohne es zu wissen. Gemeinsam schauen wir, ob das bei Ihnen auch so ist."</p>
+        <p>"Viele zahlen zu viel für Strom und Gas — ohne es zu wissen. Gemeinsam schauen wir, ob das bei Ihnen auch so ist."</p>
       </div>
       <div class="lang-card" style="border-left-color: #1A3C5E;">
         <h3>English</h3>
-        <p>"Most people in Germany overpay for energy and don't even know it. We review it together, free of charge and without any commitment."</p>
+        <p>"Many people in Germany overpay for energy and don't even know it. We review it together, free of charge and without any commitment."</p>
       </div>
       <div class="lang-card" style="border-left-color: #F5C842;">
         <h3>Español</h3>
-        <p>"La mayoría paga de más por la luz y el gas en Alemania sin saberlo. Lo revisamos juntos — gratis, sin compromiso y en español."</p>
+        <p>"Mucha gente paga de más por la luz y el gas en Alemania sin saberlo. Lo revisamos juntos — gratis, sin compromiso y en español."</p>
       </div>
     </div>
   </div>
@@ -1200,6 +1207,11 @@
                 <option value="Strom + Gas" id="opt-both">Strom + Gas</option>
                 <option value="Energieberatung" id="opt-eb">Energieberatung</option>
               </select>
+            </div>
+
+            <div class="form-group">
+              <label for="kwh" id="lbl-kwh">Jahresverbrauch in kWh (optional)</label>
+              <input type="text" id="kwh" name="kwh" inputmode="numeric" placeholder="z. B. 3500"/>
             </div>
           </div>
 
@@ -1349,14 +1361,15 @@
 
     // Traducir labels del formulario y botones de cookies
     const formLabels = {
-      de: { fname:'Vorname *', lname:'Nachname *', phone:'Telefon / WhatsApp', email:'E-Mail *', energy:'Was möchten Sie prüfen? *', message:'Nachricht (optional)', submit:'Kostenlos anfragen', privacy:'🔒 Ihre Daten werden vertraulich behandelt. Kein Spam, keine Weitergabe.', cAccept:'Akzeptieren', cDecline:'Ablehnen' },
-      en: { fname:'First name *', lname:'Last name *', phone:'Phone / WhatsApp', email:'Email *', energy:'What would you like to check? *', message:'Message (optional)', submit:'Send free request', privacy:'🔒 Your data is handled confidentially. No spam, no sharing.', cAccept:'Accept', cDecline:'Decline' },
-      es: { fname:'Nombre *', lname:'Apellido *', phone:'Teléfono / WhatsApp', email:'Email *', energy:'¿Qué deseas revisar? *', message:'Mensaje (opcional)', submit:'Enviar consulta gratis', privacy:'🔒 Tus datos se tratan de forma confidencial. Sin spam ni cesión a terceros.', cAccept:'Aceptar', cDecline:'Rechazar' }
+      de: { fname:'Vorname *', lname:'Nachname *', phone:'Telefon / WhatsApp', email:'E-Mail *', energy:'Was möchten Sie prüfen? *', kwh:'Jahresverbrauch in kWh (optional)', message:'Nachricht (optional)', submit:'Kostenlos anfragen', privacy:'🔒 Ihre Daten werden vertraulich behandelt. Kein Spam, keine Weitergabe.', cAccept:'Akzeptieren', cDecline:'Ablehnen' },
+      en: { fname:'First name *', lname:'Last name *', phone:'Phone / WhatsApp', email:'Email *', energy:'What would you like to check? *', kwh:'Annual consumption in kWh (optional)', message:'Message (optional)', submit:'Send free request', privacy:'🔒 Your data is handled confidentially. No spam, no sharing.', cAccept:'Accept', cDecline:'Decline' },
+      es: { fname:'Nombre *', lname:'Apellido *', phone:'Teléfono / WhatsApp', email:'Email *', energy:'¿Qué deseas revisar? *', kwh:'Consumo anual en kWh (opcional)', message:'Mensaje (opcional)', submit:'Enviar consulta gratis', privacy:'🔒 Tus datos se tratan de forma confidencial. Sin spam ni cesión a terceros.', cAccept:'Aceptar', cDecline:'Rechazar' }
     };
     const fl = formLabels[lang] || formLabels.de;
     const set = (id, txt) => { const el = document.getElementById(id); if(el) el.textContent = txt; };
     set('lbl-fname', fl.fname); set('lbl-lname', fl.lname); set('lbl-phone', fl.phone);
     set('lbl-email', fl.email); set('lbl-energy', fl.energy); set('lbl-message', fl.message);
+    set('lbl-kwh', fl.kwh);
     set('lbl-submit', fl.submit); set('lbl-privacy', fl.privacy);
     set('btn-accept', fl.cAccept); set('btn-decline', fl.cDecline);
 
@@ -1428,6 +1441,7 @@
     const email  = document.getElementById('email').value.trim();
     const phone  = document.getElementById('phone').value.trim();
     const energy = document.getElementById('energytype').value;
+    const kwh    = document.getElementById('kwh').value.trim();
     const msg    = document.getElementById('message').value.trim();
 
     if (!fname || !email || !energy) {
@@ -1453,6 +1467,7 @@
         Email: email,
         Telefon: phone,
         Energietyp: energy,
+        Jahresverbrauch: kwh,
         Nachricht: msg
       })
     })
